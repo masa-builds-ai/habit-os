@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1421">
+<title>HABIT OS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,-apple-system,sans-serif;line-height:1.5;--bg:#f4f6fa;--fg:#182334;--panel:#fff;--muted:#64748b;--line:#dbe2eb;--soft:#eaf0f8;--blue:#2563eb;--good:#16794b;--danger:#b42318}body.dark{color-scheme:dark;--bg:#0c1421;--fg:#eef4ff;--panel:#172235;--muted:#a9b9d0;--line:#34445b;--soft:#243247;--blue:#60a5fa;--good:#6ee7b7;--danger:#fca5a5}main{max-width:680px;margin:auto;padding:24px 16px calc(36px + env(safe-area-inset-bottom))}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrap{flex-wrap:wrap}header{align-items:flex-start}h1{font-size:clamp(25px,7vw,34px);letter-spacing:1px;line-height:1.15;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0}p{margin:5px 0}.muted,small{color:var(--muted)}.version{font-size:11px;color:var(--muted);margin-top:5px}.switches{display:flex;gap:6px;flex-shrink:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 12px;min-height:42px}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.pill{border-radius:999px;padding:6px 11px;font-size:13px;min-height:34px}.primary{background:#2563eb;color:white;border-color:#2563eb;font-weight:650}.danger{color:var(--danger)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{background:var(--soft);border-radius:12px;padding:10px;overflow-wrap:anywhere}.stat strong{display:block;font-size:22px;line-height:1.25}.stat small{font-size:11px}.track{height:7px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:var(--blue);border-radius:20px}.habit{border-top:1px solid var(--line);padding:13px 0}.habit:first-child{border-top:0}.habit:last-child{padding-bottom:0}.habit-main{display:flex;align-items:center;gap:10px}.habit-info{flex:1;min-width:0;overflow-wrap:anywhere}.check{height:46px;width:46px;flex:0 0 46px;padding:0;font-size:23px;border-radius:50%}.check.done{background:#2563eb;color:#fff;border-color:#2563eb}.check.rest{color:var(--good)}.details{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.chip{background:var(--soft);border-radius:8px;padding:4px 7px;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;min-height:34px;padding:5px 9px}.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.datebar input{width:145px;min-width:0;text-align:center}.datebar button{padding:8px;min-width:40px}input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:42px}label{display:block;margin:9px 0 4px;font-size:13px;color:var(--muted)}textarea{resize:vertical;min-height:75px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}.weekday{text-align:center;font-size:11px;color:var(--muted)}.day{aspect-ratio:1;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:13px;line-height:1.2}.day small{font-size:9px;color:inherit}.day.full{background:#2563eb;color:white;border-color:#2563eb}.day.partial{background:#bfdbfe;color:#16376a;border-color:#93c5fd}.dark .day.partial{background:#27476d;color:#e0efff;border-color:#42638a}.day.rest{border-style:dashed;color:var(--good)}.day.selected{outline:2px solid var(--blue);outline-offset:1px}.day.future{opacity:.35}.legend{font-size:11px;color:var(--muted);margin-top:8px}.segments{display:flex;gap:6px;margin:8px 0}.segments button{flex:1}.segments .active{background:#2563eb;color:white;border-color:#2563eb}.analysis-item{margin-top:12px;overflow-wrap:anywhere}.analysis-item .track{margin:4px 0}.weekdays{display:flex;flex-wrap:wrap;gap:5px}.weekdays label{display:flex;align-items:center;gap:4px;background:var(--soft);padding:6px 8px;border-radius:8px;margin:0}.weekdays input{width:16px;height:16px;min-height:0}.milestones{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.earned{color:var(--good);font-weight:650}dialog{width:min(94vw,520px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);padding:18px}dialog::backdrop{background:#0008}.hidden,[hidden]{display:none!important}.empty{text-align:center;padding:16px 0;color:var(--muted)}#notice{font-size:13px;color:var(--danger);white-space:pre-wrap;overflow-wrap:anywhere}.spacer{flex:1}.wide{width:100%}.center{text-align:center}@media(max-width:360px){main{padding-left:10px;padding-right:10px}.panel{padding:11px}.stat{padding:7px}.stat strong{font-size:19px}.switches{gap:4px}.pill{padding:5px 8px}}
+</style>
+</head>
+<body class="dark">
+<main>
+<header><div><h1>HABIT OS</h1><p class="muted" id="subtitle"></p><div class="version">v1.0.0</div></div><div class="switches"><button class="pill" id="lang"></button><button class="pill" id="theme"></button></div></header>
+<p id="notice" role="alert" hidden></p>
+<section class="panel" id="overview"></section>
+<section class="panel"><div class="row"><h2 id="habitTitle"></h2><button class="primary" id="add"></button></div><div id="habits"></div></section>
+<section class="panel"><h2 id="calendarTitle"></h2><select id="filter" aria-label="Habit"></select><div class="row" style="margin-top:10px"><button id="prevMonth">‹</button><strong id="monthLabel"></strong><button id="nextMonth">›</button></div><div id="calendar" class="calendar"></div><div class="legend" id="legend"></div></section>
+<section class="panel"><h2 id="analysisTitle"></h2><div class="segments"><button id="weekly"></button><button id="monthly"></button></div><div id="analysis"></div></section>
+<section class="panel"><h2 id="dataTitle"></h2><div class="row wrap"><button id="backup"></button><button id="restore"></button></div><input type="file" id="file" accept=".json,application/json" hidden><p class="muted" id="dataNote"></p></section>
+<p class="muted center" id="message" style="margin-top:18px"></p>
+</main>
+<dialog id="editor"><form id="habitForm"><h2 id="editorTitle"></h2><label id="nameLabel" for="name"></label><input id="name" maxlength="80" required><label id="startLabel" for="start"></label><input id="start" type="date" min="2000-01-01" required><label id="frequencyLabel" for="frequency"></label><select id="frequency"></select><div id="daysWrap" hidden><label id="daysLabel"></label><div class="weekdays" id="days"></div></div><div id="intervalWrap" hidden><label id="intervalLabel" for="interval"></label><input id="interval" type="number" min="2" max="365" value="2"></div><label id="noteLabel" for="note"></label><textarea id="note" maxlength="2000"></textarea><p class="muted" id="editHint"></p><div class="row" style="margin-top:14px"><button type="button" id="cancel"></button><button class="primary" id="save" type="submit"></button></div></form></dialog>
+<script>
+'use strict';
+const KEY='habit-os-v1',VERSION=1,$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dateObj=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const today=()=>dateKey(new Date());
+const shift=(k,n)=>{const d=dateObj(k);d.setDate(d.getDate()+n);return dateKey(d)};
+const distance=(a,b)=>{const utc=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((utc(b)-utc(a))/86400000)};
+const validDate=k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='2000-01-01'&&k<='9999-12-31'&&dateKey(dateObj(k))===k;
+const monday=k=>shift(k,-((dateObj(k).getDay()+6)%7));
+const firstMonth=k=>k.slice(0,7)+'-01';
+const monthEnd=k=>{const d=dateObj(firstMonth(k));d.setMonth(d.getMonth()+1,0);return dateKey(d)};
+const defaults=()=>({version:VERSION,lang:'ja',theme:'dark',habits:[]});
+let state=defaults(),loadError=false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validate(raw){
+ if(!raw||raw.version!==VERSION||!Array.isArray(raw.habits)||!['ja','en'].includes(raw.lang)||!['light','dark'].includes(raw.theme))throw Error('Invalid backup');
+ const ids=new Set();
+ const habits=raw.habits.map(h=>{
+  if(!h||typeof h.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(h.id)||ids.has(h.id)||typeof h.name!=='string'||!h.name.trim()||h.name.length>80||!validDate(h.start)||h.start>today()||!['daily','days','interval'].includes(h.frequency)||!Array.isArray(h.days)||h.days.some(d=>!Number.isInteger(d)||d<0||d>6)||(h.frequency==='days'&&!h.days.length)||!Number.isInteger(h.interval)||h.interval<2||h.interval>365||typeof h.note!=='string'||h.note.length>2000||!h.records||typeof h.records!=='object'||Array.isArray(h.records))throw Error('Invalid habit');
+  ids.add(h.id);const records={};for(const [k,v] of Object.entries(h.records)){if(!validDate(k)||k>today()||!['done','rest'].includes(v))throw Error('Invalid record');records[k]=v}
+  return {id:h.id,name:h.name,start:h.start,frequency:h.frequency,days:[...new Set(h.days)],interval:h.interval,note:h.note,records};
+ });return {version:VERSION,lang:raw.lang,theme:raw.theme,habits};
+}
+try{const raw=localStorage.getItem(KEY);if(raw)state=validate(JSON.parse(raw))}catch(e){loadError=true}
+const tr=(ja,en)=>state.lang==='ja'?ja:en;
+function notice(msg){$('notice').textContent=msg;$('notice').hidden=!msg}
+function commit(next){
+ if(loadError){notice(tr('保存データを読み込めません。JSON復元で修復してください。','Saved data could not be loaded. Restore a JSON backup to repair it.'));return false}
+ try{localStorage.setItem(KEY,JSON.stringify(next));state=next;notice('');render();return true}catch(e){notice(tr('保存できませんでした。空き容量やブラウザ設定を確認してください。','Save failed. Check available storage and browser settings.'));return false}
+}
+const clone=()=>JSON.parse(JSON.stringify(state));
+let selected=today(),month=firstMonth(selected),filter='all',period='week',editing=null,lastToday=today();
+function scheduled(h,k){if(k<h.start)return false;if(h.frequency==='days')return h.days.includes(dateObj(k).getDay());if(h.frequency==='interval')return distance(h.start,k)%h.interval===0;return true}
+function status(h,k){return h.records[k]||''}
+function eligible(h,k){return scheduled(h,k)||!!status(h,k)}
+function tally(h,from,to){let done=0,due=0,rest=0;for(let k=from<h.start?h.start:from;k<=to;k=shift(k,1)){const s=status(h,k);if(s==='rest'){rest++;continue}if(eligible(h,k)){due++;if(s==='done')done++}}return {done,due,rest}}
+function metrics(h,asOf=today()){
+ let total=0,streak=0,best=0,resumes=0,had=false,gap=false;
+ for(let k=h.start;k<=asOf;k=shift(k,1)){
+  const s=status(h,k);if(s==='rest'||!eligible(h,k))continue;
+  if(s==='done'){total++;if(gap&&had)resumes++;gap=false;had=true;streak++;best=Math.max(best,streak)}else if(k!==asOf){if(had)gap=true;streak=0}
+ }
+ return {total,current:streak,best,resumes};
+}
+const percent=(n,d)=>d?Math.round(n/d*100):0;
+const dateLabel=k=>dateObj(k).toLocaleDateString(state.lang==='ja'?'ja-JP':'en-US',{year:'numeric',month:'short',day:'numeric',weekday:'short'});
+const weekdayNames=()=>state.lang==='ja'?['日','月','火','水','木','金','土']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function scheduleLabel(h){if(h.frequency==='days')return h.days.slice().sort((a,b)=>(a+6)%7-(b+6)%7).map(d=>weekdayNames()[d]).join(' / ');if(h.frequency==='interval')return tr(`${h.interval}日ごと`,`Every ${h.interval} days`);return tr('毎日','Daily')}
+function stat(label,value){return `<div class="stat"><small>${esc(label)}</small><strong>${esc(value)}</strong></div>`}
+function render(){
+ document.documentElement.lang=state.lang;document.body.classList.toggle('dark',state.theme==='dark');$('theme').textContent=state.theme==='dark'?tr('ライト','Light'):tr('ダーク','Dark');$('lang').textContent=tr('EN','JP');document.querySelector('meta[name="theme-color"]').content=state.theme==='dark'?'#0c1421':'#f4f6fa';
+ $('subtitle').textContent=tr('習慣を育て、自信を育てる。','Build habits. Build confidence.');$('message').textContent=tr('小さな達成の一つひとつに価値がある。','Every small win counts.');
+ $('habitTitle').textContent=tr('習慣','Habits');$('add').textContent=tr('＋ 追加','＋ Add');$('calendarTitle').textContent=tr('月間カレンダー','Monthly calendar');$('analysisTitle').textContent=tr('詳細分析','Analytics');$('dataTitle').textContent=tr('データ管理','Data');$('backup').textContent=tr('バックアップ','Back up');$('restore').textContent=tr('復元','Restore');$('dataNote').textContent=tr('データはこのブラウザ内に保存されます。定期的にバックアップしてください。','Data stays in this browser. Back it up regularly.');
+ renderOverview();renderHabits();renderCalendar();renderAnalysis();
+}
+function renderOverview(){
+ const t=today(),now=state.habits.map(h=>tally(h,t,t)),day=state.habits.map(h=>tally(h,selected,selected));const done=now.reduce((n,x)=>n+x.done,0),due=now.reduce((n,x)=>n+x.due,0),total=state.habits.reduce((n,h)=>n+metrics(h).total,0);const sd=day.reduce((n,x)=>n+x.done,0),sq=day.reduce((n,x)=>n+x.due,0);
+ $('overview').innerHTML=`<h2>${tr('今日の進捗','Today’s progress')}</h2><div class="stats">${stat(tr('今日の達成','Today'),`${done}/${due}`)}${stat(tr('今日の達成率','Today’s rate'),due?percent(done,due)+'%':'—')}${stat(tr('累計達成','Total wins'),total)}</div><div class="track"><div class="fill" style="width:${percent(done,due)}%"></div></div><div class="row datebar"><button data-action="prev" aria-label="${tr('前日','Previous day')}">‹</button><input type="date" id="date" min="2000-01-01" max="${t}" value="${selected}" aria-label="${tr('記録日','Record date')}"><button data-action="next" ${selected>=t?'disabled':''} aria-label="${tr('翌日','Next day')}">›</button><button data-action="today">${tr('今日','Today')}</button></div><p class="muted">${esc(dateLabel(selected))} · ${sd}/${sq} ${tr('達成','done')}</p>`;
+ $('date').onchange=e=>chooseDate(e.target.value);
+}
+function renderHabits(){
+ $('habits').innerHTML=state.habits.length?state.habits.map(h=>{
+  const m=metrics(h),s=status(h,selected),before=selected<h.start,due=eligible(h,selected)&&!before;
+  const label=before?tr('開始前','Before start'):s==='done'?tr('達成済み','Done'):s==='rest'?tr('休息日','Rest day'):due?tr('未達成','Pending'):tr('予定なし','Not scheduled');
+  return `<article class="habit"><div class="habit-main"><button class="check ${s==='done'?'done':s==='rest'?'rest':''}" data-action="toggle" data-id="${h.id}" ${!due||s==='rest'?'disabled':''} aria-label="${esc(h.name+' '+label)}" aria-pressed="${s==='done'}">${s==='done'?'✓':s==='rest'?'–':'○'}</button><div class="habit-info"><h3>${esc(h.name)}</h3><small>${esc(scheduleLabel(h))} · ${label}</small></div></div><div class="details"><span class="chip">${tr('現在','Current')} ${m.current}</span><span class="chip">${tr('最高','Best')} ${m.best}</span><span class="chip">${tr('累計','Total')} ${m.total}</span><span class="chip">${tr('再開','Restarts')} ${m.resumes}</span></div>${h.note?`<p class="note muted">${esc(h.note)}</p>`:''}<div class="milestones" aria-label="${tr('達成マイルストーン','Milestones')}">${[1,7,14,30,50,100,365].map(n=>`<span class="chip ${m.total>=n?'earned':''}">${m.total>=n?'✓ ':''}${n}</span>`).join('')}</div><div class="actions" style="margin-top:9px"><button data-action="rest" data-id="${h.id}" ${!due||s==='done'?'disabled':''}>${s==='rest'?tr('休息解除','Undo rest'):tr('休息日','Rest day')}</button><button data-action="edit" data-id="${h.id}">${tr('編集','Edit')}</button><button class="danger" data-action="delete" data-id="${h.id}">${tr('削除','Delete')}</button></div></article>`;
+ }).join(''):`<p class="empty">${tr('最初の習慣を追加しましょう。','Add your first habit.')}</p>`;
+}
+function renderCalendar(){
+ if(filter!=='all'&&!state.habits.some(h=>h.id===filter))filter='all';$('filter').innerHTML=`<option value="all">${tr('すべての習慣','All habits')}</option>`+state.habits.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');$('filter').value=filter;
+ $('monthLabel').textContent=dateObj(month).toLocaleDateString(state.lang==='ja'?'ja-JP':'en-US',{year:'numeric',month:'long'});$('nextMonth').disabled=month>=firstMonth(today());$('prevMonth').disabled=month<='2000-01-01';
+ const list=filter==='all'?state.habits:state.habits.filter(h=>h.id===filter),names=weekdayNames();let html=[1,2,3,4,5,6,0].map(d=>`<div class="weekday">${names[d]}</div>`).join('');html+='<div></div>'.repeat((dateObj(month).getDay()+6)%7);
+ for(let k=month;k<=monthEnd(month);k=shift(k,1)){const future=k>today(),a=future?[]:list.map(h=>tally(h,k,k)),done=a.reduce((n,x)=>n+x.done,0),due=a.reduce((n,x)=>n+x.due,0),rest=a.reduce((n,x)=>n+x.rest,0);const cls=future?'future':due&&done===due?'full':done?'partial':!due&&rest?'rest':'';html+=`<button class="day ${cls} ${k===selected?'selected':''}" data-action="date" data-date="${k}" ${future?'disabled':''} aria-label="${esc(dateLabel(k))}">${Number(k.slice(-2))}${due?`<small>${done}/${due}</small>`:rest?'<small>–</small>':''}</button>`}
+ $('calendar').innerHTML=html;$('legend').textContent=tr('青：全達成　淡青：一部達成　破線：休息　日付をタップして記録','Blue: all done · Pale blue: partial · Dashed: rest · Tap a date to log');
+}
+function renderAnalysis(){
+ $('weekly').textContent=tr('週間','Weekly');$('monthly').textContent=tr('月間','Monthly');$('weekly').classList.toggle('active',period==='week');$('monthly').classList.toggle('active',period==='month');
+ const from=period==='week'?monday(selected):firstMonth(selected),end=period==='week'?shift(from,6):monthEnd(from),to=end>today()?today():end;
+ const rows=state.habits.map(h=>({h,...tally(h,from,to)}));const d=rows.reduce((n,x)=>n+x.done,0),q=rows.reduce((n,x)=>n+x.due,0),r=rows.reduce((n,x)=>n+x.rest,0);
+ $('analysis').innerHTML=`<p class="muted">${esc(dateLabel(from))} – ${esc(dateLabel(to))}</p><div class="stats">${stat(tr('達成','Completed'),d)}${stat(tr('達成率','Rate'),q?percent(d,q)+'%':'—')}${stat(tr('休息','Rest days'),r)}</div>${rows.map(x=>`<div class="analysis-item"><div class="row"><strong>${esc(x.h.name)}</strong><small>${x.done}/${x.due} · ${x.due?percent(x.done,x.due)+'%':'—'}</small></div><div class="track"><div class="fill" style="width:${percent(x.done,x.due)}%"></div></div><small>${tr('休息','Rest')}: ${x.rest} · ${tr('未達成','Not completed')}: ${x.due-x.done}</small></div>`).join('')}<p class="muted" style="font-size:12px;margin-top:12px">${tr('予定日を分母とし、休息日と未来日は除外します。現在の連続記録は今日の未達成で途切れません。','Rates use scheduled days, excluding rest and future days. A pending task today does not break a current streak.')}</p>`;
+}
+function chooseDate(k){if(!validDate(k)||k>today())return;selected=k;month=firstMonth(k);render()}
+function moveMonth(n){const d=dateObj(month);d.setMonth(d.getMonth()+n);const k=dateKey(d);if(k>firstMonth(today())||k<'2000-01-01')return;month=k;renderCalendar()}
+function record(id,kind){const next=clone(),h=next.habits.find(h=>h.id===id);if(!h||selected<h.start||selected>today()||!eligible(h,selected))return;const s=status(h,selected);if(s===kind)delete h.records[selected];else if(!s)h.records[selected]=kind;else return;commit(next)}
+function openEditor(id){
+ editing=id||null;const h=state.habits.find(x=>x.id===id);$('editorTitle').textContent=h?tr('習慣を編集','Edit habit'):tr('習慣を追加','Add habit');$('nameLabel').textContent=tr('習慣名','Habit name');$('startLabel').textContent=tr('開始日','Start date');$('frequencyLabel').textContent=tr('頻度','Frequency');$('daysLabel').textContent=tr('曜日','Days of week');$('intervalLabel').textContent=tr('何日ごと','Days between');$('noteLabel').textContent=tr('メモ','Note');$('cancel').textContent=tr('キャンセル','Cancel');$('save').textContent=tr('保存','Save');$('editHint').textContent=h?tr('頻度変更は過去の集計にも反映されます。既存の達成・休息記録は保持します。','Frequency changes also affect past statistics. Existing completion and rest records are retained.'):'';
+ $('name').value=h?.name||'';$('start').max=today();$('start').value=h?.start||selected;$('frequency').innerHTML=`<option value="daily">${tr('毎日','Daily')}</option><option value="days">${tr('曜日指定','Specific weekdays')}</option><option value="interval">${tr('一定日数ごと','Every N days')}</option>`;$('frequency').value=h?.frequency||'daily';$('interval').value=h?.interval||2;$('note').value=h?.note||'';
+ $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${(h?.days||[1,2,3,4,5]).includes(d)?'checked':''}>${weekdayNames()[d]}</label>`).join('');updateFrequency();$('editor').showModal();
+}
+function updateFrequency(){const f=$('frequency').value;$('daysWrap').hidden=f!=='days';$('intervalWrap').hidden=f!=='interval';$('interval').disabled=f!=='interval'}
+$('habitForm').onsubmit=e=>{
+ e.preventDefault();const name=$('name').value.trim(),start=$('start').value,frequency=$('frequency').value,days=[...$('days').querySelectorAll('input:checked')].map(x=>Number(x.value)),interval=frequency==='interval'?Number($('interval').value):2;
+ if(!name||!validDate(start)||start>today()||(frequency==='days'&&!days.length)||!Number.isInteger(interval)||interval<2||interval>365){alert(tr('名前・開始日・頻度を確認してください。','Check name, start date and frequency.'));return}
+ const next=clone(),old=next.habits.find(h=>h.id===editing);if(old&&Object.keys(old.records).some(k=>k<start)){alert(tr('記録済みの日より後に開始日を変更できません。','Start date cannot be later than an existing record.'));return}
+ const h={id:old?.id||('h-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))),name,start,frequency,days,interval,note:$('note').value,records:old?.records||{}};
+ if(old)next.habits[next.habits.indexOf(old)]=h;else next.habits.push(h);if(commit(next))$('editor').close();
+};
+$('frequency').onchange=updateFrequency;$('cancel').onclick=()=>$('editor').close();$('add').onclick=()=>openEditor();
+$('lang').onclick=()=>{const n=clone();n.lang=state.lang==='ja'?'en':'ja';commit(n)};$('theme').onclick=()=>{const n=clone();n.theme=state.theme==='dark'?'light':'dark';commit(n)};
+$('filter').onchange=e=>{filter=e.target.value;renderCalendar()};$('prevMonth').onclick=()=>moveMonth(-1);$('nextMonth').onclick=()=>moveMonth(1);$('weekly').onclick=()=>{period='week';renderAnalysis()};$('monthly').onclick=()=>{period='month';renderAnalysis()};
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id;if(a==='prev')chooseDate(shift(selected,-1));if(a==='next')chooseDate(shift(selected,1));if(a==='today')chooseDate(today());if(a==='date')chooseDate(b.dataset.date);if(a==='toggle')record(id,'done');if(a==='rest')record(id,'rest');if(a==='edit')openEditor(id);if(a==='delete'){const h=state.habits.find(x=>x.id===id);if(h&&confirm(tr(`「${h.name}」と全記録を削除しますか？`,`Delete “${h.name}” and all its records?`))){const n=clone();n.habits=n.habits.filter(x=>x.id!==id);commit(n)}}});
+$('backup').onclick=()=>{if(loadError){notice(tr('読み込みエラーのためバックアップできません。','Cannot back up while saved data has a read error.'));return}const d=new Date(),name=`habit-os-backup-${dateKey(d)}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.json`,url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const next=validate(JSON.parse(await file.text()));if(!confirm(tr('現在の全データをバックアップの内容で置き換えますか？','Replace all current data with this backup?')))return;const previousError=loadError;loadError=false;if(!commit(next))loadError=previousError}catch(err){notice(tr('有効なHABIT OSバックアップを選択してください。','Choose a valid HABIT OS backup.'))}};
+function refreshDay(){const t=today();if(t!==lastToday){if(selected===lastToday){selected=t;month=firstMonth(t)}lastToday=t;render()}}
+window.addEventListener('focus',refreshDay);document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,60000);
+render();if(loadError)notice(tr('保存データを読み込めません。JSON復元で修復してください。','Saved data could not be loaded. Restore a JSON backup to repair it.'));
+</script>
+</body>
+</html>
